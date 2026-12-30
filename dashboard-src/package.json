@@ -1,6 +1,6 @@
 {
   "name": "dashboard-ui",
-  "version": "3.3.1",
+  "version": "3.3.2",
   "description": "Desktop Dashboard UI based on zashboard v3.30.0",
   "license": "MIT",
   "type": "module",
@@ -17,6 +17,7 @@
     "@tanstack/vue-table": "^8.21.3",
     "@tanstack/vue-virtual": "^3.13.35",
     "@types/reconnectingwebsocket": "^1.0.10",
+    "@types/three": "^0.185.1",
     "@vueuse/core": "^14.4.0",
     "axios": "^1.20.0",
     "countup.js": "^2.10.1",
@@ -30,6 +31,7 @@
     "pretty-bytes": "^7.1.1",
     "reconnectingwebsocket": "^1.0.0",
     "subsetted-fonts": "1.0.4",
+    "three": "^0.185.1",
     "tippy.js": "^6.3.7",
     "tldts": "^7.4.13",
     "uuid": "^14.0.1",

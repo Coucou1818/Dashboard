@@ -1,12 +1,43 @@
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import { version } from './package.json'
 
 const ASSET_MANIFEST_NAME = 'asset-manifest.json'
+const EARTH_TEXTURE_BASE_URL =
+  'https://raw.githubusercontent.com/Zephyruso/zashboard/v3.30.0/src/assets/images/earth'
+const EARTH_TEXTURES: Record<string, string> = {
+  'background.jpg': 'd19468ddf451851dfa74bfd85637f43533200631319ffa90cc822d4049eee604',
+  'earth-day.webp': 'aa5747bcb1b266398bcab12953a0ce3967742e46272f8e02600f78c75bbaea3f',
+  'earth-night.webp': 'f2ac2fc5331ee4169da429d66dae20c0b1655f3bbdaedb9e54e3b38807b72805',
+  'earth-surface.webp': '21493a3bfe4e9cca2c8a0044e04e91282621454d3370c2a2c317e9c6ad98b4dd',
+}
+
+const ensureEarthTextures = (): Plugin => ({
+  name: 'dashboard-ensure-earth-textures',
+  async buildStart() {
+    const dir = fileURLToPath(new URL('./src/assets/images/earth', import.meta.url))
+    mkdirSync(dir, { recursive: true })
+    for (const [name, expectedSha256] of Object.entries(EARTH_TEXTURES)) {
+      const target = join(dir, name)
+      if (existsSync(target)) continue
+      const response = await fetch(`${EARTH_TEXTURE_BASE_URL}/${name}`)
+      if (!response.ok) {
+        throw new Error(`Failed to fetch earth texture ${name}: HTTP ${response.status}`)
+      }
+      const bytes = Buffer.from(await response.arrayBuffer())
+      const actualSha256 = createHash('sha256').update(bytes).digest('hex')
+      if (actualSha256 !== expectedSha256) {
+        throw new Error(`Earth texture ${name} SHA256 mismatch: ${actualSha256}`)
+      }
+      writeFileSync(target, bytes)
+    }
+  },
+})
 
 const collectRelativeFiles = (rootDir: string, currentDir = rootDir): string[] => {
   const results: string[] = []
@@ -57,7 +88,7 @@ export default defineConfig({
     outDir: '../resources/dashboard',
     emptyOutDir: true,
   },
-  plugins: [vue(), vueJsx(), writeAssetManifest()],
+  plugins: [ensureEarthTextures(), vue(), vueJsx(), writeAssetManifest()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

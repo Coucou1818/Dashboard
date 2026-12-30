@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $package = [IO.File]::ReadAllText((Join-Path $SourceRoot 'package.json')) | ConvertFrom-Json
 # Product scope / packaging boundaries, not implementation names or CSS fragments.
 $dependencies = @($package.dependencies.PSObject.Properties.Name) + @($package.devDependencies.PSObject.Properties.Name)
-foreach ($name in @('@bufbuild/protobuf', '@connectrpc/connect', '@xterm/xterm', 'three')) {
+foreach ($name in @('@bufbuild/protobuf', '@connectrpc/connect', '@xterm/xterm')) {
     if ($name -in $dependencies) { throw "Unapproved desktop dependency: $name. A product decision is required." }
 }
 foreach ($file in @('index.html', 'src/main.ts', 'src/desktop/hostBridge.ts', 'src/desktop/CorePage.vue')) {

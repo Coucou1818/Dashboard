@@ -28,7 +28,7 @@ Switching proxies or modes in the panel only affects the running core. Dashboard
 ## Everyday use
 
 - **Manage cores.** Save separate executable and config paths for each core. When you confirm a switch, Dashboard stops the current core before starting the other. You can update official mihomo builds in the app.
-- **Inspect connections.** Switch proxies in **Proxies** and monitor live traffic and connection topology in **Overview**. In **Connections**, filter by domain or process to see the matched rule and proxy chain.
+- **Inspect connections.** Switch proxies in **Proxies** and monitor live traffic, global connections (3D/2D Earth globe), and connection topology in **Overview**. In **Connections**, filter by domain or process to see the matched rule and proxy chain.
 - **Run diagnostics.** Open **Core** for live logs, median HTTP request times, routing results, and exit IP details. Each routing result applies only to that request. You can mask IP and location details before sharing screenshots.
 - **Run in the background.** Choose whether to launch Dashboard at sign-in, start the core on launch, or minimize to the tray when you close the window. After 60 idle seconds in the tray, Dashboard releases UI resources while the core keeps running.
 - **Set preferences.** Open **Settings** to switch between English and Simplified Chinese, adjust themes and shortcuts, or import and export preferences as JSON.
