@@ -194,6 +194,10 @@ const defaultOverviewCardOrder: { card: OVERVIEW_CARD; visible: boolean }[] = [
     visible: true,
   },
   {
+    card: OVERVIEW_CARD.EarthGlobeCard,
+    visible: true,
+  },
+  {
     card: OVERVIEW_CARD.TopologyCharts,
     visible: true,
   },
@@ -223,12 +227,25 @@ const existingCardTypes = new Set(filteredExisting.map((item) => item.card))
 const missingCards = allCardTypes.filter((card) => !existingCardTypes.has(card))
 
 if (filteredExisting.length !== overviewCardOrder.value.length || missingCards.length > 0) {
-  overviewCardOrder.value = [
-    ...filteredExisting,
-    ...missingCards.map((card) => ({ card, visible: true })),
-  ]
+  const nextOrder = [...filteredExisting]
+
+  for (const card of missingCards) {
+    const item = { card, visible: true }
+
+    if (card === OVERVIEW_CARD.EarthGlobeCard) {
+      const topologyIndex = nextOrder.findIndex(({ card }) => card === OVERVIEW_CARD.TopologyCharts)
+      nextOrder.splice(topologyIndex === -1 ? nextOrder.length : topologyIndex, 0, item)
+    } else {
+      nextOrder.push(item)
+    }
+  }
+
+  overviewCardOrder.value = nextOrder
 }
 
+export const earthIPInfoAPI = useStorage<IP_INFO_API>('config/earth-ip-info-api', IP_INFO_API.IPIP)
+export const earthVisualMode = useStorage<'flat' | 'space'>('config/earth-visual-mode', 'flat')
+export const earthProjection = useStorage<'3d' | '2d'>('config/earth-projection', '3d')
 export const topologyApplyConnectionFilter = useStorage(
   'config/topology-apply-connection-filter',
   true,
